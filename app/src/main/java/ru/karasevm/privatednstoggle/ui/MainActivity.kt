@@ -32,6 +32,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updateLayoutParams
 import androidx.core.view.updatePadding
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.viewModelScope
 import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.ItemTouchHelper.DOWN
@@ -208,7 +209,12 @@ class MainActivity : AppCompatActivity(), AddServerDialogFragment.NoticeDialogLi
         adapter.onItemClick = { id ->
             dnsServerViewModel.viewModelScope.launch {
                 val server = dnsServerViewModel.getById(id)
-                if (server != null) {
+                if (server != null &&
+                    !isFinishing &&
+                    !isDestroyed &&
+                    !supportFragmentManager.isStateSaved &&
+                    lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)
+                ) {
                     val newFragment =
                         AddServerDialogFragment(server)
                     newFragment.show(supportFragmentManager, "edit_server")
