@@ -16,9 +16,26 @@ import ru.karasevm.privatednstoggle.databinding.DialogAddBinding
 import ru.karasevm.privatednstoggle.model.DnsServer
 
 
-class AddServerDialogFragment(
-    private val dnsServer: DnsServer?
-) : DialogFragment() {
+class AddServerDialogFragment : DialogFragment() {
+    companion object {
+        private const val ARG_ID = "id"
+        private const val ARG_SERVER = "server"
+        private const val ARG_LABEL = "label"
+        private const val ARG_ENABLED = "enabled"
+
+        fun newInstance(dnsServer: DnsServer? = null): AddServerDialogFragment {
+            return AddServerDialogFragment().apply {
+                if (dnsServer != null) {
+                    arguments = Bundle().apply {
+                        putInt(ARG_ID, dnsServer.id)
+                        putString(ARG_SERVER, dnsServer.server)
+                        putString(ARG_LABEL, dnsServer.label)
+                        putBoolean(ARG_ENABLED, dnsServer.enabled)
+                    }
+                }
+            }
+        }
+    }
     // Use this instance of the interface to deliver action events
     private lateinit var listener: NoticeDialogListener
 
@@ -63,6 +80,14 @@ class AddServerDialogFragment(
             _binding = DialogAddBinding.inflate(inflater)
 
             val view = binding.root
+            val dnsServer = arguments?.takeIf { it.containsKey(ARG_ID) }?.let { args ->
+                DnsServer(
+                    id = args.getInt(ARG_ID),
+                    server = args.getString(ARG_SERVER, ""),
+                    label = args.getString(ARG_LABEL, ""),
+                    enabled = args.getBoolean(ARG_ENABLED, true)
+                )
+            }
             // Inflate and set the layout for the dialog
             // Pass null as the parent view because its going in the dialog layout
             if (dnsServer != null) {
@@ -131,6 +156,11 @@ class AddServerDialogFragment(
                 }
             }
         })
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
     }
 
     private fun isValidServer(str: String): Boolean {
