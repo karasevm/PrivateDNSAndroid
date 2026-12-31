@@ -8,7 +8,18 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import ru.karasevm.privatednstoggle.R
 
 
-class DeleteServerDialogFragment(private val id: Int) : DialogFragment() {
+class DeleteServerDialogFragment : DialogFragment() {
+    companion object {
+        private const val ARG_ID = "id"
+
+        fun newInstance(id: Int): DeleteServerDialogFragment {
+            return DeleteServerDialogFragment().apply {
+                arguments = Bundle().apply {
+                    putInt(ARG_ID, id)
+                }
+            }
+        }
+    }
     // Use this instance of the interface to deliver action events
     private lateinit var listener: NoticeDialogListener
 
@@ -36,6 +47,7 @@ class DeleteServerDialogFragment(private val id: Int) : DialogFragment() {
     }
 
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
+        val id = requireArguments().getInt(ARG_ID)
         return activity?.let {
             val builder = MaterialAlertDialogBuilder(it)
 

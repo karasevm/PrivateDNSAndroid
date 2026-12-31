@@ -210,7 +210,7 @@ class MainActivity : AppCompatActivity(), AddServerDialogFragment.NoticeDialogLi
                 val server = dnsServerViewModel.getById(id)
                 if (server != null) {
                     val newFragment =
-                        AddServerDialogFragment(server)
+                        AddServerDialogFragment.newInstance(server)
                     newFragment.show(supportFragmentManager, "edit_server")
                 }
             }
@@ -219,7 +219,7 @@ class MainActivity : AppCompatActivity(), AddServerDialogFragment.NoticeDialogLi
             itemTouchHelper.startDrag(viewHolder)
         }
         binding.floatingActionButton.setOnClickListener {
-            val newFragment = AddServerDialogFragment(null)
+            val newFragment = AddServerDialogFragment.newInstance()
             newFragment.show(supportFragmentManager, "add_server")
         }
         binding.recyclerView.adapter = adapter
@@ -470,7 +470,7 @@ class MainActivity : AppCompatActivity(), AddServerDialogFragment.NoticeDialogLi
      *  @param id The server id
      */
     override fun onDeleteItemClicked(id: Int) {
-        val newFragment = DeleteServerDialogFragment(id)
+        val newFragment = DeleteServerDialogFragment.newInstance(id)
         newFragment.show(supportFragmentManager, "delete_server")
     }
 
